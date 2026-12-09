@@ -155,5 +155,8 @@
     <ClInclude Include="DirectXGraphicsApp\src\FTGameOverWidget.h">
       <Filter>TableFootball</Filter>
     </ClInclude>
+    <ClInclude Include="DirectXGraphicsApp\src\FootballTableGameObjects.h">
+      <Filter>Arquivos de Origem</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

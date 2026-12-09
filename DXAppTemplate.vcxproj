@@ -180,6 +180,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DirectXGraphicsApp\src\AIPlayerOpponent.h" />
+    <ClInclude Include="DirectXGraphicsApp\src\FootballTableGameObjects.h" />
     <ClInclude Include="DirectXGraphicsApp\src\FTBackgroundSoundtrack.h" />
     <ClInclude Include="DirectXGraphicsApp\src\FTBall.h" />
     <ClInclude Include="DirectXGraphicsApp\src\FTField.h" />

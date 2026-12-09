@@ -1,0 +1,19 @@
+#pragma once
+
+#include <FTBall.h>
+#include <FTField.h>
+#include <FTPlayer.h>
+#include <FTPlayerWhite.h>
+#include <FTHandleWhite.h>
+#include <FTHandlePlayer.h>
+#include <FTSingleHandle.h>
+#include <FTSingleHandlePlayer.h>
+#include <FTSingleHandleWhite.h>
+#include <FTFieldWalls.h>
+#include <AIPlayerOpponent.h>
+#include <FTGameRoom.h>
+#include <FTReferee.h>
+#include <FTBackgroundSoundtrack.h>
+#include <FTGameMainMenu.h>
+#include <FTPlayerInstructions.h>
+#include <FTGameOverWidget.h>
