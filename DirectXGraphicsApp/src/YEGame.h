@@ -23,12 +23,12 @@ class DX_API YEGame
 
 	virtual bool update(dxDouble _deltaTime) = 0;
 
-	YEGameContext GetGameContext() { return _gameContext; }
+	YEGameContext getGameContext() { return _gameContext; }
 
-	void SetGameContext(const YEGameContext& _context) { _gameContext = _context; }
+	void setGameContext(const YEGameContext& _context) { _gameContext = _context; }
 
 	private:
-	const char*			  game_name;
+	const char*			  _game_name;
 	YEGameContext		 _gameContext;
 
 };

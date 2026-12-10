@@ -99,6 +99,9 @@ bool YEApplication::InitRenderer()
 	return true;
 }
 
+//-----------------------------------------------------------------------------
+// Application Subsystem Physics Initialization
+//-----------------------------------------------------------------------------
 bool YE::YEApplication::InitPhysics()
 {
 	instance->_physics = YEPhysics::GetInstance();
@@ -107,6 +110,9 @@ bool YE::YEApplication::InitPhysics()
 	return true;
 }
 
+//-----------------------------------------------------------------------------
+// Application Subsystem Input Initialization
+//-----------------------------------------------------------------------------
 bool YE::YEApplication::InitInput()
 {
 	instance->_input = YEInput::GetInstance();
@@ -115,6 +121,9 @@ bool YE::YEApplication::InitInput()
 	return true;
 }
 
+//-----------------------------------------------------------------------------
+// Application Automatic Primitive Creation
+//-----------------------------------------------------------------------------
 void YE::YEApplication::CreatePrimitive(GamePrimitives primitive)
 {
 	if (instance->_renderer)
@@ -135,11 +144,6 @@ void YE::YEApplication::CreatePrimitive(GamePrimitives primitive)
 	}
 }
 
-void YEApplication::Import3DModel()
-{
-	instance->_renderer->LoadMesh(L"C:\\Game Assets\\football_ball.fbx");
-}
-
 //-----------------------------------------------------------------------------
 // Application Main Loop / Game Client Code
 //-----------------------------------------------------------------------------
@@ -155,7 +159,7 @@ void YE::YEApplication::Run(YEGame* gameApp)
 		_gameContext.sceneObject = _renderer->GetSceneObject();
 
 		// Get game context from renderer
-		_gameApp->SetGameContext(_gameContext);
+		_gameApp->setGameContext(_gameContext);
 
 		// Start up game components
 		_gameApp->init();
@@ -221,11 +225,17 @@ void YE::YEApplication::Run(YEGame* gameApp)
 	_gameApp->shutdown();
 }
 
+//-----------------------------------------------------------------------------
+// Application instance creation
+//-----------------------------------------------------------------------------
 DX_API YEApplication* createDXApplication()
 {
 	return new YEApplication();
 }
 
+//-----------------------------------------------------------------------------
+// Application singleton instance getter
+//-----------------------------------------------------------------------------
 YEApplication* YEApplication::GetInstance()
 {
 	return instance;

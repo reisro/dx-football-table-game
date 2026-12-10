@@ -10,11 +10,6 @@ public:
 	{
 	}
 
-	FootballTableGame(const char* _game_name) :
-		YEGame(_game_name)
-	{
-	}
-
 	void init() override
 	{
 		SetGameStatus(GameStatus::MainMenu);
@@ -42,57 +37,55 @@ public:
 	{
 		// Game Objects Allocation
 		// Game Objects creation
-		football_field = new FTField(GetGameContext());
+		football_field = new FTField(getGameContext());
 		football_field->hasRigidBody = true;
 
 		// Game Main Menu Sprite Game Object
-		main_menu = new FTGameMainMenu(GetGameContext());
+		main_menu = new FTGameMainMenu(getGameContext());
+		game_instructions = new FTPlayerInstructions(getGameContext());
 
-		game_instructions = new FTPlayerInstructions(GetGameContext());
+		football_walls = new FTFieldWalls(getGameContext());
 
-		football_walls = new FTFieldWalls(GetGameContext());
-
-		football_ball = new FTBall(GetGameContext());
+		football_ball = new FTBall(getGameContext());
 		football_ball->hasRigidBody = true;
 
-		football_player = new FTPlayer(GetGameContext(), "\\Game Assets\\football_player.fbx");
+		football_player = new FTPlayer(getGameContext(), "\\Game Assets\\football_player.fbx");
 		football_player->hasParent = true;
 		football_player->hasRigidBody = true;
 
-		football_player2 = new FTPlayer(GetGameContext(), "\\Game Assets\\football_player.fbx");
+		football_player2 = new FTPlayer(getGameContext(), "\\Game Assets\\football_player.fbx");
 		football_player2->hasParent = true;
 		football_player2->hasRigidBody = true;
 
-		football_player_l = new FTPlayerWhite(GetGameContext(), "\\Game Assets\\football_player_white.fbx", football_ball);
+		football_player_l = new FTPlayerWhite(getGameContext(), "\\Game Assets\\football_player_white.fbx", football_ball);
 		football_player_l->hasParent = true;
 		football_player_l->hasRigidBody = true;
 
-		football_player2_l = new FTPlayerWhite(GetGameContext(), "\\Game Assets\\football_player_white.fbx", football_ball);
+		football_player2_l = new FTPlayerWhite(getGameContext(), "\\Game Assets\\football_player_white.fbx", football_ball);
 		football_player2_l->hasParent = true;
 		football_player2_l->hasRigidBody = true;
 		
-		football_keeper_ai = new FTPlayerWhite(GetGameContext(), "\\Game Assets\\football_player_keeper_white.fbx", football_ball);
+		football_keeper_ai = new FTPlayerWhite(getGameContext(), "\\Game Assets\\football_player_keeper_white.fbx", football_ball);
 		football_keeper_ai->hasRigidBody = true;
 
-		football_keeper_player = new FTPlayer(GetGameContext(), "\\Game Assets\\football_player_keeper_red.fbx");
+		football_keeper_player = new FTPlayer(getGameContext(), "\\Game Assets\\football_player_keeper_red.fbx");
 		football_keeper_player->hasRigidBody = true;
 
 		//// handle Player
-		football_handle = new FTHandlePlayer(GetGameContext(), football_player, football_player2, "\\Game Assets\\football_handle.fbx");
+		football_handle = new FTHandlePlayer(getGameContext(), football_player, football_player2, "\\Game Assets\\football_handle.fbx");
 		//// handle AI
-		football_handle_player = new FTHandleWhite(GetGameContext(), football_player_l, football_player2_l, "\\Game Assets\\football_handle.fbx");
+		football_handle_player = new FTHandleWhite(getGameContext(), football_player_l, football_player2_l, "\\Game Assets\\football_handle.fbx");
 
-		football_handle_keeper_ai = new FTSingleHandleWhite(GetGameContext(), football_keeper_ai, "\\Game Assets\\football_handle.fbx");
-		football_handle_keeper = new FTSingleHandlePlayer(GetGameContext(), football_keeper_player, "\\Game Assets\\football_handle.fbx");
+		football_handle_keeper_ai = new FTSingleHandleWhite(getGameContext(), football_keeper_ai, "\\Game Assets\\football_handle.fbx");
+		football_handle_keeper = new FTSingleHandlePlayer(getGameContext(), football_keeper_player, "\\Game Assets\\football_handle.fbx");
 
-		ai_opponent = new AIPlayerOpponent(GetGameContext(), football_handle_player, football_handle_keeper_ai, football_ball);
+		ai_opponent = new AIPlayerOpponent(getGameContext(), football_handle_player, football_handle_keeper_ai, football_ball);
 
-		referee = new FTReferee(GetGameContext());
-
-		game_over_widget = new FTGameOverWidget(GetGameContext());
+		referee = new FTReferee(getGameContext());
+		game_over_widget = new FTGameOverWidget(getGameContext());
 
 		// Game Audio Soundtrack
-		background_soundtrack = new FTBackgroundSoundtrack(GetGameContext(), "\\Game Assets\\footballtable_st.wav");
+		background_soundtrack = new FTBackgroundSoundtrack(getGameContext(), "\\Game Assets\\footballtable_st.wav");
 	}
 
 	void GameObjectsInitialization()
@@ -242,7 +235,7 @@ public:
 
 	void SetGameStatus(GameStatus status)
 	{
-		GetGameContext().gameState.SetGameStatus(status);
+		getGameContext().gameState.SetGameStatus(status);
 	}
 
 	static FootballTableGame* GetInstance()

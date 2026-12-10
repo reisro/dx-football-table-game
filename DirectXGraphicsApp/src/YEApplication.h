@@ -37,7 +37,6 @@ namespace YE
 		static bool InitPhysics();
 		static bool InitInput();
 		static void CreatePrimitive(GamePrimitives primitive);
-		static void Import3DModel();
 
 		static YEApplication* GetInstance();
 		
