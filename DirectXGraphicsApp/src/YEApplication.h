@@ -53,8 +53,8 @@ namespace YE
 		YEInput*			 _input;
 		YEGameContext		 _gameContext;
 		yeFloat				 _accumulator;
-		dxDouble             _targetFPS;
-		dxDouble			 _frameDuration;
+		yeDouble             _targetFPS;
+		yeDouble			 _frameDuration;
 		bool				 _isRunning;
 		bool				 _isInitialized;
 		bool				 _isLoopInitialized;

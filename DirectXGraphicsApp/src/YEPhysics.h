@@ -45,7 +45,7 @@ public:
 	virtual void Clean() override;
 
 	// Physics simulation step
-	virtual void Simulate(dxDouble deltaTime);
+	virtual void Simulate(yeDouble deltaTime);
 
 	// Render callback for physics debug rendering
 	virtual void RenderCallback();

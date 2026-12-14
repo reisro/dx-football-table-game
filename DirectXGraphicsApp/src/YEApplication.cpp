@@ -36,7 +36,7 @@ void YEApplication::Setup(const YEngineConfig::YEConfig& config)
 //-----------------------------------------------------------------------------
 // Engine Subsystem Initialization
 //-----------------------------------------------------------------------------
-bool YE::YEApplication::InitEngine()
+bool YEApplication::InitEngine()
 {
 	// Create singletons for this application
 	instance = new YEApplication();

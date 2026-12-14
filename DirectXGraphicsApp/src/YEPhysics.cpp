@@ -94,7 +94,7 @@ void YEPhysics::Clean()
 {
 }
 
-void YEPhysics::Simulate(dxDouble deltaTime)
+void YEPhysics::Simulate(yeDouble deltaTime)
 {
 }
 

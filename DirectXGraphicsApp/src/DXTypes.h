@@ -6,19 +6,19 @@
 // Base Typedefs
 //-----------------------------------------------------------------------------
 
-typedef unsigned char           dxByte;
-typedef char                    dxInt8;
-typedef unsigned char           dxgUInt8;
-typedef short                   dxInt16;
-typedef unsigned short          dxgUInt16;
-typedef long                    dxInt32;
-typedef unsigned long           dxUInt32;
-typedef signed __int64          dxInt64;
-typedef unsigned __int64        dxUInt64;
+typedef unsigned char           yeByte;
+typedef char                    yeInt8;
+typedef unsigned char           yeUInt8;
+typedef short                   yeInt16;
+typedef unsigned short          yeUInt16;
+typedef long                    yeInt32;
+typedef unsigned long           yeUInt32;
+typedef signed __int64          yeInt64;
+typedef unsigned __int64        yeUInt64;
 typedef int                     yeInt;
-typedef unsigned int            dxUInt;
+typedef unsigned int            yeUInt;
 typedef float                   yeFloat;
-typedef double                  dxDouble;
-typedef float                   dxReal;
+typedef double                  yeDouble;
+typedef float                   yeReal;
 
-#define DX_NULL 0
+#define YE_NULL 0
