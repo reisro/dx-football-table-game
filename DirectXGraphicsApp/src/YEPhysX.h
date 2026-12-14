@@ -4,7 +4,6 @@
 #define _YE_PHYSX_H
 
 #include "YEPhysics.h"
-#include "PxPhysicsAPI.h"
 #include "DXTypes.h"
 #include "YEVector3.h"
 #include "DirectXMath.h"
@@ -17,13 +16,11 @@ class PulleyJoint;
 
 using namespace DirectX;
 
-using namespace physx;
-
 struct PulleyJointBodyInfo
 {
-	PulleyJointBodyInfo(PxRigidDynamic* b, float o, float md,  bool input) : box(b), offset(o), rightMoveDir(md), receivesInput(input) {}
+	//PulleyJointBodyInfo(PxRigidDynamic* b, float o, float md,  bool input) : box(b), offset(o), rightMoveDir(md), receivesInput(input) {}
 
-	PxRigidDynamic* box;
+	//PxRigidDynamic* box;
 	float offset;
 	float rightMoveDir;
 	float cpuRot=0.0f;
@@ -87,9 +84,6 @@ public:
 	// Physics simulation step
 	virtual void Simulate(dxDouble deltaTime) override;
 
-	// Render physics actors
-	void Render(PxRigidActor** actors, const PxU32 numActors);
-
 	// Render callback for physics debug rendering
 	virtual void RenderCallback() override;
 
@@ -102,7 +96,7 @@ public:
 	void NotifyCollision(const char* actorName) override;
 
 	static YEPhysX*					_instance;
-	static PxFoundation*			_foundation;
+	/*static PxFoundation*			_foundation;
 	static PxDefaultAllocator		_allocator;
 	static PxDefaultErrorCallback	_errorCallback;
 	static PxDefaultCpuDispatcher*  _dispatcher;
@@ -110,9 +104,9 @@ public:
 	static PxScene*					_scene;
 	static PxMaterial*				_material;
 	static PxPvd*					_pvd;
-	static PxPvdTransport*			_transport;
+	static PxPvdTransport*			_transport;*/
 
-	PxRaycastBuffer hit;
+	//PxRaycastBuffer hit;
 	
 	float rightDir = 0.0f;
 	float leftDir = 1.0f;
@@ -127,14 +121,14 @@ public:
 	int attachedBodiesID = 0;
 	int attachedBodiesKinematicID = 0;
 
-	PxRigidDynamic*					_dynamicSphere;
+	//PxRigidDynamic*					_dynamicSphere;
 	YEInput*						_input;
 
 	std::vector<XMMATRIX>			 actorGlobalPoses;
-	std::vector<PxRigidDynamic*>	 attachedBodies;
+	//std::vector<PxRigidDynamic*>	 attachedBodies;
 	std::vector <PulleyJoint*>		 pulleyJointsList;
 	std::vector<PulleyJointBodyInfo> pulleyJointAttachedBodiesMap;
-	std::vector<PxRigidDynamic*>	 pulleyJointAttachedBodies;
+	//std::vector<PxRigidDynamic*>	 pulleyJointAttachedBodies;
 
 	std::list<YEPhysicsColliderListener*> _collision_listeners;
 };
